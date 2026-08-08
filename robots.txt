@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://lehaivin03.github.io/lehaivin03.github.io/sitemap.xml
+Sitemap: http://leviethai.me/lehaivin03.github.io//sitemap.xml
