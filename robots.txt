@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://leviethai.me/sitemap.xml
+Sitemap: https://leviethai.github.io/sitemap.xml
