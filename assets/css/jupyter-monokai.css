@@ -552,6 +552,27 @@ pre {
   border-radius: 2px;
 }
 
+
+div.text_cell_render h2,
+div.rendered_html h2 {
+  font-family: sans-serif;
+  margin: 0.4em 0.2em 0.3em 0.2em !important;
+}
+
+
+.rendered_html h2:first-child {
+  margin-top: 0.2em !important;
+  margin-bottom: 0.2em !important;
+}
+
+.rendered_html h2,
+.text_cell_render h2 {
+  color: #a6e22e !important;
+  font-size: 170%;
+  font-style: normal;
+  font-weight: normal;
+}
+
 hr {
   margin-top: 8px;
   margin-bottom: 10px;
@@ -581,6 +602,33 @@ mark,
   background-color: #282828;
   color: #f8f8f0;
   padding: 0.15em;
+}
+
+
+.collapsible_headings_toggle .h2 {
+  margin: 0.3em 0.4em 0em 0em !important;
+  line-height: 1.2 !important;
+}
+
+
+.collapsible_headings_collapsed.collapsible_headings_ellipsis .rendered_html h2:after {
+  position: absolute;
+  right: 0;
+  bottom: 20% !important;
+  content: "[\002026]";
+  color: rgba(93, 92, 82, 0.5) !important;
+  padding: 0.5em 0em 0em 0em !important;
+}
+
+
+.collapsible_headings_ellipsis .rendered_html h2 {
+  transition: transform 1000ms !important;
+  -webkit-transform: inherit !important;
+  -moz-transform: inherit !important;
+  -ms-transform: inherit !important;
+  -o-transform: inherit !important;
+  transform: inherit !important;
+  padding-right: 0px !important;
 }
 
 #toc a,
