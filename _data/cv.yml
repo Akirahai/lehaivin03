@@ -1,189 +1,297 @@
+# ---------------------------------------------------------------------------
+# CV data (RenderCV schema) — rendered by the al_folio_cv plugin at /cv/.
+#
+# DATE FORMAT — please read before editing.
+# The plugin renders a date badge as `start_date | split: '-' | first`, i.e. it
+# keeps only the text before the first hyphen. With ISO dates (2026-05) that
+# collapses to the bare year, so a May–July role rendered as "2026 - 2026".
+# Writing dates as "May 2026" instead keeps the badge readable.
+#
+# The trade-off: the sort filter then reads these at YEAR precision, so entries
+# that share an end year are ordered by the order they appear IN THIS FILE.
+# Entries below are already arranged newest-first — when you add one, insert it
+# in the right position rather than appending to the end.
+#
+# Omit `end_date` for an ongoing role; the badge renders "Present" and the entry
+# sorts to the top.
+# ---------------------------------------------------------------------------
+
 cv:
-  name: Albert Einstein
-  label: Scientist
-  email: einstein@example.com
-  location: Princeton, NJ
+  name: Le Viet Hai
+  label: AI Researcher
+  email: lehaivin03@gmail.com
+  phone: (+65) 8933 0258
+  location: Singapore
   image: ""
-  summary: A German-born theoretical physicist, widely ranked among the greatest and most influential scientists of all time
+  summary: >-
+    Final-year Computer Science and Design student (AI minor) at the Singapore University of
+    Technology and Design, working on AI safety, LLM alignment, and mechanistic interpretability.
+    Research and engineering experience spanning LLM safety evaluation, agentic RAG systems,
+    security benchmarking, and 3D reconstruction pipelines on custom AI accelerators.
 
   social_networks:
-    - network: X
-      username: AlbertEinstein
-    - network: GitHub
-      username: example
     - network: LinkedIn
-      username: example
+      username: lehaivin03
 
+  # Only `region` is set: the template appends ", " after `street` and `city`,
+  # so using either of those leaves a dangling comma when nothing follows.
   address:
-    street: 2712 Broadway St
-    city: San Francisco
-    region: California
-    postalCode: CA 94115
-    countryCode: US
+    region: Singapore
 
   sections:
     Education:
-      - institution: University of Zurich
-        location: Zurich, Switzerland
-        url: https://www.uzh.ch/
-        area: Physics
-        studyType: PhD
-        start_date: 1900
-        end_date: 1905
-        score: ""
-        courses: "Theory of Relativity"
+      - institution: Singapore University of Technology and Design (SUTD)
+        location: Singapore
+        url: https://www.sutd.edu.sg/
+        area: Computer Science and Design, Minor in Artificial Intelligence
+        studyType: B.Eng./B.Sc.
+        start_date: Sep 2023
+        end_date: May 2027
         highlights:
-          - Description 1.
-          - Description 2.
+          - "GPA: **4.75/5.0**. Awarded the **ASEAN Undergraduate Scholarship**."
+          - Expected graduation May 2027.
 
-      - institution: Eidgenössische Technische Hochschule
-        location: Zurich, Switzerland
-        area: Physics
-        studyType: Federal teaching diploma
-        start_date: 1896
-        end_date: 1900
+      - institution: University of Bristol
+        location: Bristol, England
+        url: https://www.bristol.ac.uk/
+        area: SUTD Global Exchange Programme
+        studyType: Exchange Semester
+        start_date: Sep 2025
+        end_date: Dec 2025
         highlights:
-          - Description 1.
-          - Description 2.
+          - Awarded the **KKH – SUTD Exchange Award**.
+
+      - institution: Tianjin University
+        location: Tianjin, China
+        area: Sing Lun – SUTD Freshmore Asian Cross-curricular Trips (FACT)
+        studyType: Overseas Programme
+        date: May 2024
+        highlights:
+          - Recognized with the **Best Optimization Prize** in the AI Car Path Optimization Challenge.
 
     Experience:
-      - company: Institute for Advanced Study, Princeton University
-        position: Professor of Theoretical Physics
-        location: Princeton University, NJ
-        start_date: 1933
-        end_date: 1955
-        summary: Teaching at Palmer Physical Laboratory (now 302 Frist Campus Center). While not a professor at Princeton, I associated with the physics professors and continued to give lectures on campus.
+      - company: Singapore University of Technology and Design
+        position: Teaching Assistant, Machine Learning
+        location: Singapore
+        start_date: May 2026
+        end_date: Aug 2026
         highlights:
-          - Relativity
-          - Description 2.
+          - Taught prerequisite topics in Linear Algebra, Probability, and Statistics for the Machine Learning course.
+          - Mentored student teams on course projects, graded assignments, and assisted with presentation evaluations.
 
-      - company: California Institute of Technology
-        position: Visiting Professor
-        location: Pasadena, California, US
-        start_date: 1933
-        end_date: 1933
+      - company: National University of Singapore — MOH Office for Healthcare Transformation
+        position: Student Researcher, Research in Industrial Projects for Students (RIPS)
+        location: Singapore
+        url: https://ims.nus.edu.sg/events/rips2026/
+        start_date: May 2026
+        end_date: Jul 2026
         highlights:
-          - Description 1.
-          - Description 2.
+          - Engineered an automated multimodal RAG pipeline leveraging MinerU and VLLMs to parse 22 ACE Clinical Practice Guidelines into vector chunks, achieving **>95% extraction fidelity** via an LLM-as-a-Judge evaluation framework.
+          - Developed an agentic guideline compiler using Claude Code to translate unstructured medical protocols into deterministic Python modules, establishing automated ground truth and achieving **92% average line coverage** across all guidelines.
 
-      - company: Kaiser Wilhelm Institute for Physics
-        position: Director
-        location: Berlin, Germany
-        start_date: 1917
-        end_date: 1933
+      - company: Mohamed bin Zayed University of Artificial Intelligence (MBZUAI)
+        position: Undergraduate Research Assistant, Undergraduate Research Internship Program (UGRIP)
+        location: Remote — Abu Dhabi, UAE
+        url: https://mbzuai.ac.ae/ugrip/
+        start_date: May 2026
+        end_date: Jun 2026
+        highlights:
+          - Built SecSamBench via manual and LLVM-pass generation, creating a robust dataset of cross-ISA assembly artifacts targeting overflow, null check, and memory scrubbing vulnerabilities of LLM assembly transpilation.
+          - Benchmarked frontier LLMs across feedback-guided correction and test-time scaling iterations, defining evaluation metrics to quantify transpilation ability and security preservation.
 
-      - company: Karl-Ferdinand University
-        position: Professor of Theoretical Physics
-        location: Prague, Czechoslovakia
-        start_date: 1911
-        end_date: 1917
+      - company: Norbert Wiener Research Center, Huawei Singapore
+        position: AI Researcher (Internship)
+        location: Singapore
+        start_date: Feb 2026
+        end_date: May 2026
+        highlights:
+          - Architected and optimized the 3DGS pipeline for Ascend A5 NPUs (CANN/EasyAscend) by porting forward-pass kernels and profiling hardware to resolve critical execution bottlenecks.
+          - Engineered projection-stage Gaussian compaction and researched Depth Anything V3 for anchor initialization, improving 3D reconstruction and reducing peak memory by **~50%** across 32-NPU distributed training runs.
 
-      - company: University of Zurich
-        position: Associate Professor of Theoretical Physics
-        location: Zurich, Switzerland
-        start_date: 1909
-        end_date: 1911
+      - company: AAAI Undergraduate Consortium
+        position: Scholar Student
+        location: Singapore
+        url: https://doi.org/10.1609/aaai.v40i48.42317
+        start_date: Nov 2025
+        end_date: Jan 2026
+        highlights:
+          - Selected as an **AAAI Undergraduate Consortium Scholar (10% acceptance)**, receiving mentorship in AI research and conference preparation.
+          - Investigated AI alignment in quantized models, analyzing 4-bit QLoRA safety degradation and presenting findings at the Poster Session.
 
+      - company: GStar BootCamp, New Turing Institute (NTI)
+        position: AI Research Apprentice
+        location: Remote — Vietnam
+        start_date: Sep 2025
+        end_date: Nov 2025
+        highlights:
+          - Completed the GStar Bootcamp with Merit and selected for a fully funded, highly competitive AI research programme (**17% acceptance**).
+          - Received advanced training and mentorship from experts at Google DeepMind, OpenAI, and Stanford on transformer architectures, pre-/post-training, AI safety evaluation, and agentic AI.
+          - Developed a lightweight delegation framework using a novel Confidence Token Routing method, achieving **85% accuracy on math_500** — comparable to Gemini systems at significantly lower cost.
+
+      - company: Aspiring Hub
+        position: Scholarship Mentor
+        start_date: Nov 2025
+        highlights:
+          - Mentored high school students applying to universities in Singapore and Vietnam, guiding applications, essays, interviews, and scholarship strategies.
+          - Mentees received scholarships up to **100% at SUTD**, **50% at NUS**, and **85% at VinUniversity**.
+
+      - company: Institute for Infocomm Research (I2R), A*STAR
+        position: Undergraduate Researcher (Internship)
+        location: Singapore
+        start_date: Jun 2024
+        end_date: Sep 2024
+        highlights:
+          - Applied prompt engineering with LLMs to tag knowledge components with Common Core Math Standards.
+          - Built and optimized training/evaluation pipelines for LLMs (BERT, RoBERTa, Phi-3-mini, Qwen), achieving **95% top-5 accuracy** on the ASDiv dataset for multiclass knowledge component classification.
+
+    # Volunteer entries are merged into the Experience block by the template.
     Volunteer:
-      - company: People's Climate March
-        position: Lead Organizer
-        location: Zurich, Switzerland
-        start_date: 2014-04-01
-        end_date: 2015-07-01
-        summary: Lead organizer for the New York City branch of the People's Climate March, the largest climate march in history.
+      - company: Vietnamese Youth Alliance in Singapore (VNYA)
+        position: Head of Logistics Department (from Jul 2024); Logistics Department
+        location: Singapore
+        start_date: Sep 2023
+        end_date: Sep 2025
         highlights:
-          - "Awarded 'Climate Hero' award by Greenpeace for my efforts organizing the march."
-          - "Men of the year 2014 by Time magazine"
+          - Led the "Singapore Study Dream 2023" 2-day seminar, attracting **300+ participants** and establishing partnerships with 8 universities including NTU, SUTD, and SMU; connected nearly 100 students with 26 mentors through a mentorship program.
+          - Coordinated logistics for the Career Fair 2024 and V-Challenge Academic Competition 2024, engaging over 300 Vietnamese students in Singapore.
+          - As Head of Logistics, managed a team of **11 members**, overseeing event logistics, inventory management, website design, and data analysis for nearly 500 Vietnamese students studying in Singapore.
 
-    Awards:
-      - title: Nobel Prize in Physics
-        authors:
-          - "Royal Swedish Academy of Sciences"
-        date: 1921-11-01
-        awarder: Royal Swedish Academy of Sciences
-        url: https://www.nobelprize.org/prizes/physics/1921/einstein/biographical/
-        summary: The Nobel Prizes are five separate prizes that, according to Alfred Nobel's will of 1895, are awarded to 'those who, during the preceding year, have conferred the greatest benefit to humankind.'
-
-      - title: Max Planck Medal
-        authors:
-          - "German Physical Society"
-        date: 2029
-        awarder: German Physical Society
-        summary: Awarded for outstanding scientific achievement
+      - company: SUTD AI Interest Group
+        position: AI Leader Trainer & Secretary
+        location: Singapore
+        start_date: Mar 2024
+        end_date: May 2025
+        highlights:
+          - Organized Data Science Week, presenting on Machine Learning model building and evaluation, attracting 20+ SUTD students.
+          - Contributed as AI Leader Trainer and Secretary, responsible for event ideation, documentation preparation, and secretarial tasks.
 
     Publications:
-      - title: Zur Elektrodynamik bewegter Körper
+      - title: How Enhanced Safety Awareness Leaves LLMs Vulnerable to Posterior Attack
         authors:
-          - Albert Einstein
-        publisher: Annalen der Physik
-        releaseDate: 1905-06-30
-        url: https://en.wikisource.org/wiki/Translation:On_the_Electrodynamics_of_Moving_Bodies
-        summary: It concerned an interpretation of the Michelson–Morley experiment and the properties of light and time. Special relativity incorporates the principle that the speed of light is the same for all inertial observers regardless of the state of motion of the source.
+          - Long P. Hoang*
+          - Viet Hai Le*
+          - Shaoyang Xu
+          - Wei Lu
+          - Wenxuan Zhang
+        publisher: EMNLP 2026 (Main Conference)
+        releaseDate: 2026-08-21
+        url: https://arxiv.org/html/2606.05614v1
+        summary: "*Co-first authors."
 
-      - title: Über einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt
+      - title: Unveiling AI Safety in Fine-Tuning Quantized Models
         authors:
-          - Albert Einstein
-        publisher: Annalen der Physik
-        releaseDate: 1905-03-18
-        url: https://de.wikisource.org/wiki/Über_einen_die_Erzeugung_und_Verwandlung_des_Lichtes_betreffenden_heuristischen_Gesichtspunkt
-        summary: In the second paper, he applied the quantum theory to light to explain the photoelectric effect. In particular, he used the idea of light quanta (photons) to explain experimental results, but stressed the importance of the experimental results. The importance of his work on the photoelectric effect earned him the Nobel Prize in Physics in 1921.
+          - Viet Hai Le
+        publisher: AAAI 2026
+        releaseDate: 2025-11-13
+        url: https://ojs.aaai.org/index.php/AAAI/article/view/42317
+        summary: Analysis of safety degradation introduced by 4-bit QLoRA fine-tuning.
 
-      - title: Die Grundlage der allgemeinen Relativitätstheorie
+      - title: "Towards Multimodal Large-Language Models for Parent-Child Interaction: A Focus on Joint Attention"
         authors:
-          - Albert Einstein
-        publisher: Annalen der Physik
-        releaseDate: 1916-03-20
-        url: https://de.wikisource.org/wiki/Die_Grundlage_der_allgemeinen_Relativitätstheorie
-        summary: The publication of the theory of general relativity made him internationally famous. He was professor of physics at the universities of Zurich (1909–1911) and Prague (1911–1912), before he returned to ETH Zurich (1912–1914).
+          - Weiyan Shi
+          - Viet Hai Le
+          - Kenny Tsu Wei Choo
+        publisher: ACM CHI 2025, Late Breaking Work (CHI'25 LBW)
+        releaseDate: 2025-04-26
 
-    Skills:
-      - name: Physics
-        level: Master
-        icon: fa-solid fa-hashtag
-        keywords: "Quantum Mechanics, Quantum Computing, Quantum Information, Quantum Cryptography, Quantum Communication, Quantum Teleportation"
-
-    Languages:
-      - name: German
-        summary: "Native speaker"
-
-      - name: English
-        summary: "Fluent"
-
-    Interests:
-      - name: Physics
-        icon: fa-solid fa-tag
-        keywords: "Quantum Mechanics, Quantum Computing, Quantum Information, Quantum Cryptography, Quantum Communication, Quantum Teleportation"
-
-    Certificates:
-      - name: Machine Learning
-        date: 2018-01-01
-        issuer: Stanford University
-        icon: fa-solid fa-location-dot
-
-      - name: Quantum Computing
-        date: 2018-01-01
-        issuer: Stanford University
-        icon: fa-solid fa-tag
-
-      - name: Quantum Information
-        date: 2018-01-01
-        issuer: Stanford University
-        icon: fa-solid fa-envelope
+      - title: "From One-Dimensional Codes to Two-Dimensional Codes: A Universal Framework for the Bounded-Weight Constraint"
+        authors:
+          - Viet Hai Le
+          - Thanh Phong Pham
+          - Tuan Thanh Nguyen
+          - Kui Cai
+          - Kees A. Schouhamer Immink
+        publisher: IEEE Information Theory Workshop (ITW) 2025
+        releaseDate: 2025-06-27
+        url: https://ieeexplore.ieee.org/document/11240270/
 
     Projects:
-      - name: Quantum Computing
-        summary: Quantum computing is the use of quantum-mechanical phenomena such as superposition and entanglement to perform computation. Computers that perform quantum computations are known as quantum computers.
+      - name: "DripSeek — Real-Time Fashion Detection & AI Shopping Assistant"
+        date: Jun 2025
+        url: https://github.com/CodesByNeeraj/SuperAI-DripSeek
+        summary: "**Top 4**, SuperAI Next Hackathon (300+ participants)."
         highlights:
-          - Quantum Teleportation
-          - Quantum Cryptography
-        start_date: 2018-01-01
-        end_date: 2018-01-01
+          - AI-powered browser plugin that identifies clothing in streaming platforms and recommends similar styles with a virtual try-on feature.
+          - Designed and deployed scalable inference workflows using an AWS Rekognition model on AWS Bedrock and serverless APIs via AWS Lambda for real-time performance during a 36-hour hackathon.
 
-    References:
-      - name: Professor John Doe
-        icon: fa-solid fa-laptop
-        reference: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam condimentum, diam quis convallis euismod, arcu mi ullamcorper lorem, a vestibulum nunc magna at sem. Sed in risus ac felis varius blandit.
+      - name: Towards Chain-of-Thought Reasoning for Video Understanding with Gemini
+        date: Jan 2025
+        url: https://github.com/Team-SeekDeep/SeekDeepSubmission_NewMethod
+        summary: "**1st Place**, NAISCI 2025 TikTok Track."
+        highlights:
+          - Developed the Agentic Exploratory CoCoT framework with optimized prompts, context-aware inference, and video slowdown preprocessing for enhanced temporal comprehension, achieving top leaderboard performance.
+          - Implemented scalable inference workflows across Vertex AI and the Gemini API for efficient bulk processing of video–question datasets.
 
-      - name: Professor Jane Smith
-        icon: fa-solid fa-thumbtack
-        reference: Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam condimentum, diam quis convallis euismod, arcu mi ullamcorper lorem, a vestibulum nunc magna at sem. Sed in risus ac felis varius blandit.
+    Honors and Awards:
+      - title: Third Prize, NUS Young Fellowship Programme Poster Competition
+        awarder: National University of Singapore
+        date: 2026
+
+      - title: SUTD Student Achievement Award — Innovation Spirit Award
+        awarder: Singapore University of Technology and Design
+        date: 2026
+
+      - title: SUTD Honours List, Sophomore & Junior Terms
+        awarder: Singapore University of Technology and Design
+        date: 2025
+
+      - title: Grand Prize, AI Singapore National AI Student Challenge (NAISCI) — TikTok Track
+        awarder: AI Singapore
+        date: 2025
+
+      - title: SUTD Honours List, Freshmore Terms
+        awarder: Singapore University of Technology and Design
+        date: 2024
+
+      - title: ASEAN Undergraduate Scholarship
+        awarder: Singapore University of Technology and Design
+        date: 2023
+
+    Skills:
+      - name: Programming
+        icon: fa-solid fa-code
+        keywords:
+          - Python
+          - C/C++
+          - SQL
+          - JavaScript
+          - MATLAB
+
+      - name: Machine Learning
+        icon: fa-solid fa-brain
+        keywords:
+          - PyTorch
+          - Hugging Face
+          - TensorFlow
+          - RAG
+          - LLM Evaluation
+          - Quantization
+          - Flash Attention
+
+      - name: Cloud & Tools
+        icon: fa-solid fa-cloud
+        keywords:
+          - AWS
+          - Google Cloud
+          - Git
+          - Firebase
+          - Streamlit
+          - Django
+
+    Academic Interests:
+      - name: Research areas
+        icon: fa-solid fa-flask
+        keywords:
+          - AI Safety
+          - LLM Alignment
+          - Mechanistic Interpretability
+          - Agentic Workflows
+          - Model Efficiency
+          - Multimodal Architectures
+
+    Languages:
+      - name: Vietnamese
+        summary: Native speaker
+
+      - name: English
+        summary: Fluent

@@ -1,9 +1,15 @@
-"AJP":
-  url: https://aapt.scitation.org/journal/ajp
+"EMNLP":
+  url: https://2026.emnlp.org/
+  color: "#8b2f5f"
+
+"AAAI":
+  url: https://aaai.org/conference/aaai/
+  color: "#1a3d7c"
+
+"CHI":
+  url: https://chi.acm.org/
+  color: "#0f6b57"
+
+"ITW":
+  url: https://www.itsoc.org/conferences
   color: "#00369f"
-
-"PhysRev":
-  url: https://journals.aps.org/
-
-"Vision":
-  color: "#009f36"

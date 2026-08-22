@@ -1,115 +1,69 @@
 ---
 ---
 
-@string{aps = {American Physical Society,}}
+@comment{
+  Button reference (from al_folio_core's bib.liquid) — each field renders one button:
+    abstract     -> "Abs"    (expands inline)
+    doi          -> "DOI"    (bare DOI only, no URL; the layout builds https://doi.org/<doi>)
+    arxiv        -> "arXiv"  (bare ID only; the layout builds http://arxiv.org/abs/<id>)
+    bibtex_show  -> "Bib"    (shows the entry below)
+  Adding html/pdf/code/poster/slides/supp/video/website would add MORE buttons.
+  These entries deliberately carry only Abs + DOI (or arXiv) + Bib.
 
-@book{einstein1920relativity,
-  title     = {Relativity: the Special and General Theory},
-  author    = {Einstein, Albert},
-  year      = {1920},
-  publisher = {Methuen & Co Ltd},
-  html      = {relativity.html}
+  `abbr` sets the venue badge colour via _data/venues.yml. `selected` promotes the
+  entry to the About page. Neither adds a button.
 }
 
-@book{einstein1956investigations,
+@inproceedings{hoang2026safety,
+  abbr        = {EMNLP},
   bibtex_show = {true},
-  title       = {Investigations on the Theory of the Brownian Movement},
-  author      = {Einstein, Albert},
-  year        = {1956},
-  publisher   = {Courier Corporation},
-  preview     = {brownian-motion.gif}
+  title       = {Safety Paradox: How Enhanced Safety Awareness Leaves LLMs Vulnerable to Posterior Attack},
+  author      = {Hoang*, Long P. and Le*, Hai V. and Xu, Shaoyang and Lu, Wei and Zhang, Wenxuan},
+  booktitle   = {Proceedings of the 2026 Conference on Empirical Methods in Natural Language Processing (EMNLP), Main Conference},
+  year        = {2026},
+  arxiv       = {2606.05614},
+  abstract    = {Large language models (LLMs) are rigorously aligned to refuse harmful requests, a process that inherently cultivates a latent capacity to evaluate and recognize unsafe content. In this work, we reveal that this advanced safety awareness inadvertently introduces a fatal vulnerability. We introduce Posterior Attack, a single-query jailbreak that bypasses guardrails by prompting the model to generate the exact harmful response its internal classifier would normally flag as unsafe. Through extensive empirical evaluation across 30 open-source LLMs (up to 35B parameters in size) and frontier models (e.g., GPT-5, Claude 4.6), we observe a striking phenomenon: models with superior safety-judgment capabilities are disproportionately more susceptible to this exploitation. To explain this, we formalize the Safety Paradox, analytically showing that monotonic improvements in safety alignment naturally amplify posterior vulnerability. Finally, we establish a causal link via reinforcement learning interventions, exemplifying that artificially degrading a model's safety judgment immunizes it against the attack, whereas enhancing judgment exacerbates the vulnerability. Our findings highlight potential flaws in current alignment paradigms, indicating that defense mechanisms may require further structural refinement.},
+  annotation  = {* Equal contribution (co-first authors)},
+  selected    = {true}
 }
 
-@article{einstein1950meaning,
-  abbr        = {AJP},
+@inproceedings{le2026unveiling,
+  abbr        = {AAAI},
   bibtex_show = {true},
-  title       = {The meaning of relativity},
-  author      = {Einstein, Albert and Taub, AH},
-  journal     = {American Journal of Physics},
-  volume      = {18},
-  number      = {6},
-  pages       = {403--404},
-  year        = {1950},
-  publisher   = {American Association of Physics Teachers}
+  title       = {Unveiling AI Safety in Fine-Tuning Quantized Model},
+  author      = {Le, Hai},
+  booktitle   = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  volume      = {40},
+  number      = {48},
+  pages       = {41492--41494},
+  year        = {2026},
+  doi         = {10.1609/aaai.v40i48.42317},
+  abstract    = {Post-training quantization is a widely adopted technique for compressing large language models (LLMs), enabling efficient deployment in resource-constrained environments. However, recent studies have revealed that quantization—especially aggressive methods such as 4-bit QLoRA and Straight-Through Estimators (STE)—can significantly degrade a model's safety alignment, increasing its susceptibility to harmful prompt completions and jailbreak behaviors. This research investigates the safety risks introduced by quantization and proposes a novel mitigation strategy: projecting quantized parameters back into safety-aligned subspaces. Building on prior work such as SafeLoRA, the study aims to empirically evaluate safety degradation across benchmark datasets (PureBad, Dialog Summary, Alpaca) using metrics like Harmfulness Score, Attack Success Rate (ASR), and StrongReject Score. The second phase explores projection-based restoration techniques to recover alignment-preserving directions in parameter space. Finally, the effectiveness of these interventions will be assessed through end-to-end evaluations. By addressing the overlooked safety implications of model compression, this research contributes toward the development of robust, ethically aligned LLMs suitable for real-world deployment.},
+  selected    = {true}
 }
 
-@article{PhysRev.47.777,
-  abbr              = {PhysRev},
-  title             = {Can Quantum-Mechanical Description of Physical Reality Be Considered Complete?},
-  author            = {Einstein*†, A. and Podolsky*, B. and Rosen*, N.},
-  abstract          = {In a complete theory there is an element corresponding to each element of reality. A sufficient condition for the reality of a physical quantity is the possibility of predicting it with certainty, without disturbing the system. In quantum mechanics in the case of two physical quantities described by non-commuting operators, the knowledge of one precludes the knowledge of the other. Then either (1) the description of reality given by the wave function in quantum mechanics is not complete or (2) these two quantities cannot have simultaneous reality. Consideration of the problem of making predictions concerning a system on the basis of measurements made on another system that had previously interacted with it leads to the result that if (1) is false then (2) is also false. One is thus led to conclude that the description of reality as given by a wave function is not complete.},
-  journal           = {Phys. Rev.},
-  location          = {New Jersey},
-  volume            = {47},
-  issue             = {10},
-  pages             = {777--780},
-  numpages          = {0},
-  year              = {1935},
-  month             = {May},
-  publisher         = aps,
-  doi               = {10.1103/PhysRev.47.777},
-  url               = {https://link.aps.org/doi/10.1103/PhysRev.47.777},
-  html              = {https://journals.aps.org/pr/abstract/10.1103/PhysRev.47.777},
-  pdf               = {example_pdf.pdf},
-  altmetric         = {248277},
-  dimensions        = {true},
-  google_scholar_id = {qyhmnyLat1gC},
-  video             = {https://www.youtube-nocookie.com/embed/aqz-KE-bpKQ},
-  additional_info   = {. *More Information* can be [found here](https://github.com/alshedivat/al-folio/)},
-  annotation        = {* Example use of superscripts<br>† Albert Einstein},
-  selected          = {true},
-  inspirehep_id     = {3255}
-}
-
-@article{einstein1905molekularkinetischen,
-  title     = {{\"U}ber die von der molekularkinetischen Theorie der W{\"a}rme geforderte Bewegung von in ruhenden Fl{\"u}ssigkeiten suspendierten Teilchen},
-  author    = {Einstein, A.},
-  journal   = {Annalen der physik},
-  volume    = {322},
-  number    = {8},
-  pages     = {549--560},
-  year      = {1905},
-  publisher = {Wiley Online Library}
-}
-
-@article{einstein1905movement,
-  abbr    = {Ann. Phys.},
-  title   = {Un the movement of small particles suspended in statiunary liquids required by the molecular-kinetic theory 0f heat},
-  author  = {Einstein, A.},
-  journal = {Ann. Phys.},
-  volume  = {17},
-  pages   = {549--560},
-  year    = {1905}
-}
-
-@article{einstein1905electrodynamics,
-  title  = {On the electrodynamics of moving bodies},
-  author = {Einstein, A.},
-  year   = {1905}
-}
-
-@article{einstein1905photoelectriceffect,
+@inproceedings{shi2025towards,
+  abbr        = {CHI},
   bibtex_show = {true},
-  abbr        = {Ann. Phys.},
-  title       = {{{\"U}ber einen die Erzeugung und Verwandlung des Lichtes betreffenden heuristischen Gesichtspunkt}},
-  author      = {Albert Einstein},
-  abstract    = {This is the abstract text.},
-  journal     = {Ann. Phys.},
-  volume      = {322},
-  number      = {6},
-  pages       = {132--148},
-  year        = {1905},
-  doi         = {10.1002/andp.19053220607},
-  award       = {Albert Einstein receveid the **Nobel Prize in Physics** 1921 *for his services to Theoretical Physics, and especially for his discovery of the law of the photoelectric effect*},
-  award_name  = {Nobel Prize}
+  title       = {Towards Multimodal Large-Language Models for Parent-Child Interaction: A Focus on Joint Attention},
+  author      = {Shi, Weiyan and Le, Hai Viet and Choo, Kenny Tsu Wei},
+  booktitle   = {Proceedings of the Extended Abstracts of the CHI Conference on Human Factors in Computing Systems},
+  pages       = {1--6},
+  year        = {2025},
+  doi         = {10.1145/3706599.3720215},
+  abstract    = {Joint attention is a critical component of early speech-language development and a key indicator of effective parent-child interaction. However, research on detecting and analysing joint attention remains limited, particularly for Multimodal Large Language Models (MLLMs). This study evaluates MLLMs' ability to comprehend joint attention by analysing 26 parent-child interaction videos annotated by two speech-language pathologists. These annotations identify strong and poor joint attention segments, serving as benchmarks for evaluating the models' interpretive capabilities. Our findings reveal that current MLLMs struggle to accurately interpret joint attention due to a lack of nuanced understanding of child-initiated eye contact, a crucial component of joint attention dynamics. This study highlights the importance of incorporating detailed eye contact to enhance MLLMs' multimodal reasoning. Addressing these gaps is essential for future research to advance the use of MLLMs in analysing and supporting parent-child interactions.},
+  selected    = {true}
 }
 
-@book{przibram1967letters,
-  bibtex_show = {true},
-  title       = {Letters on wave mechanics},
-  author      = {Einstein, Albert and Schrödinger, Erwin and Planck, Max and Lorentz, Hendrik Antoon and Przibram, Karl},
-  year        = {1967},
-  publisher   = {Vision},
-  preview     = {wave-mechanics.gif},
-  abbr        = {Vision}
+@inproceedings{le2025one,
+  abbr         = {ITW},
+  bibtex_show  = {true},
+  title        = {From One-Dimensional Codes to Two-Dimensional Codes: A Universal Framework for the Bounded-Weight Constraint},
+  author       = {Le, Viet Hai and Pham, Thanh Phong and Nguyen, Tuan Thanh and Cai, Kui and Immink, Kees A. Schouhamer},
+  booktitle    = {2025 IEEE Information Theory Workshop (ITW)},
+  pages        = {839--844},
+  year         = {2025},
+  organization = {IEEE},
+  doi          = {10.1109/ITW62417.2025.11240270},
+  abstract     = {Recent developments in storage — especially in the area of resistive random access memory (ReRAM) — are attempting to scale the storage density by regarding the information data as two-dimensional (2D), instead of one-dimensional (1D). Correspondingly, new types of 2D constraints are introduced into the input information data to improve the system reliability. While 1D constraints have been extensively investigated in the literature, the study for 2D constraints is much less profound. Particularly, given a constraint F and a design of 1D codes whose codewords satisfy F, the problem of constructing efficient 2D codes, such that every row and every column in every codeword satisfy F, has been a challenge. This work provides an efficient solution to the challenging coding problem above for the binary bounded-weight constrained codes that restrict the maximum number of 1's (called weight). Formally, we propose a universal framework to design 2D codes that guarantee the weight of every row and every column of length n to be at most f(n) for any given function f(n). We show that if there exists a design of capacity-approaching 1D codes, then our method also provides capacity-approaching 2D codes for all f = ω(log n).}
 }

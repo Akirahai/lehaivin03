@@ -1,0 +1,434 @@
+---
+# Only the main Sass file needs front matter (the dashes are enough)
+---
+
+@charset "utf-8";
+
+/* Built-in Sass modules you’ll likely use across partials */
+@use "sass:math";
+@use "sass:string";
+
+/* Configure your design tokens BEFORE loading any of your partials.
+   Make sure `_sass/_variables.scss` declares `$max-content-width: 72rem !default;` */
+@use "variables" with (
+  $max-content-width: {{site.max_width | default: "930px"}}
+);
+
+/* Your project partials — convert these files to `@use "variables";`
+   (or `@use "variables" as *;`) inside each file and qualify variables if needed. */
+@use "themes";
+@use "layout";
+
+// Core styles organized by usage
+@use "typography";
+@use "navbar";
+@use "footer";
+@use "blog";
+@use "publications";
+@use "components";
+@use "utilities";
+
+// Other specialized styles
+@use "tabs";
+@use "teachings";
+@use "typograms";
+/* =====================================================================
+   SITE-LOCAL STYLES
+   ---------------------------------------------------------------------
+   Everything ABOVE this banner is al_folio_core's own assets/css/main.scss
+   (gem v1.0.15), copied unchanged. This file shadows it via Jekyll's normal
+   theme-override mechanism.
+
+   WHY HERE, and not in a CV-specific stylesheet: al_folio_cv registers an
+   AssetsGenerator that appends its own assets/css/al-folio-cv.css to
+   site.static_files on every build at `priority :low`, so it is always written
+   to _site last and a site file at that same path is silently clobbered.
+   main.scss carries no such generator, so this is the one stylesheet the site
+   can actually own.
+
+   ON GEM UPGRADE: diff the @use block above against the gem's main.scss and
+   re-copy it if al_folio_core adds or renames a Sass partial. The block below
+   is site-local and should be kept as-is.
+   ===================================================================== */
+
+/* ---------------------------------------------------------------------
+   CV page (/cv/) refinements
+
+   The CV templates in al_folio_cv are written against Bootstrap utility
+   classes (.card, .list-group, .list-group-item, .row, .col-*), but this site
+   runs with al_folio.compat.bootstrap.enabled: false. Bootstrap never loads,
+   so .list-group and .list-group-item resolve to nothing and every CV entry
+   falls back to a browser <ul>: a stray bullet, a 40px indent, and no
+   separator between entries. The rules below supply the missing styling and
+   tighten the typography.
+
+   These load from main.css, which head.liquid links BEFORE the gem's
+   al-folio-cv.css — so anything that collides with a gem rule wins on
+   specificity, not source order. Each such rule is more specific than its
+   gem counterpart on purpose; keep it that way when editing.
+
+   All colours come from the theme's --global-* custom properties so dark mode
+   keeps working. Everything is scoped under .cv, so no other page is touched.
+   See hai-docs/diary/ for the full rationale.
+   --------------------------------------------------------------------- */
+
+/* --- Muted text colour ----------------------------------------------- */
+/* The theme's --global-text-color-light (#828282) only reaches 3.8:1 on the
+   light card and 4.0:1 on the dark one, both under the WCAG AA 4.5:1 floor for
+   body text. Blend the real text colour into the card background instead: that
+   tracks both themes automatically and measures ~10:1 light / ~7:1 dark while
+   still reading as secondary. The flat fallback is for engines without
+   color-mix. */
+.cv {
+  --cv-muted: #6b6b6b;
+}
+
+@supports (color: color-mix(in srgb, red, red)) {
+  .cv {
+    --cv-muted: color-mix(in srgb, var(--global-text-color) 72%, var(--global-card-bg-color));
+  }
+}
+
+/* --- Cards: more air, flatter chrome -------------------------------- */
+.cv .card {
+  display: block;
+  background-color: var(--global-card-bg-color);
+  border: 1px solid var(--global-divider-color);
+  border-radius: 8px;
+  box-shadow: none;
+  padding: 1.5rem 1.75rem;
+  margin-top: 1.25rem;
+}
+
+/* --- Section headings ----------------------------------------------- */
+.cv h3.card-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--global-theme-color);
+  margin: 0 0 1.1rem 0;
+  padding-bottom: 0.55rem;
+  border-bottom: 1px solid var(--global-divider-color);
+}
+
+/* --- Entry lists ----------------------------------------------------- */
+/* Reset the unstyled Bootstrap list-group classes (see banner above). */
+.cv .list-group,
+.cv ul.list-group {
+  list-style: none;
+  padding-left: 0;
+  margin: 0;
+}
+
+.cv .list-group-item {
+  display: block;
+  list-style: none;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid var(--global-divider-color);
+  padding: 1.15rem 0;
+}
+
+.cv .list-group-item:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.cv .list-group-item:last-child {
+  padding-bottom: 0;
+}
+
+/* --- Two-column entry layout (date rail + content) ------------------- */
+/* The gem asks for col-md-2, which is ~104px — too narrow once the badge
+   carries a real date range like "May 2026 - Jul 2026". Widen the rail and
+   let the content column take whatever is left. */
+.cv .list-group-item .row {
+  margin-left: 0;
+  margin-right: 0;
+  align-items: flex-start;
+}
+
+.cv .date-column {
+  flex: 0 0 10rem;
+  max-width: 10rem;
+  padding-left: 0;
+  text-align: left;
+}
+
+.cv .date-column + [class*="col-"] {
+  flex: 1 1 0%;
+  max-width: none;
+  padding-left: 0;
+}
+
+/* Award and publication rows use a bare col-md-2 with no .date-column. */
+.cv .list-group-item .row > .col-md-2:not(.date-column) {
+  flex: 0 0 5rem;
+  max-width: 5rem;
+  padding-left: 0;
+  text-align: left;
+}
+
+.cv .list-group-item .row > .col-md-2:not(.date-column) + [class*="col-"] {
+  flex: 1 1 0%;
+  max-width: none;
+  padding-left: 0;
+}
+
+/* Entry titles and the organisation line carry `ml-md-4`, which tailwind.css
+   defines as `margin-left: 1.5rem !important` inside `@layer components`.
+   That cannot be overridden from here: for !important declarations the cascade
+   inverts layer order, so a layered !important beats an unlayered one no matter
+   how specific the selector is. Rather than fight it, indent the bullet list by
+   the same amount so the whole entry lines up on one left edge. `ml-md-4`
+   collapses to 0 below the md breakpoint, so this has to match that. */
+.cv ul.items {
+  padding-left: 0;
+}
+
+@media (min-width: 768px) {
+  .cv ul.items {
+    padding-left: 1.5rem;
+  }
+}
+
+/* --- Date badge ------------------------------------------------------ */
+.cv .badge {
+  display: inline-block;
+  min-width: 0 !important; /* beats the inline style="min-width: 75px" */
+  /* A full range ("Sep 2023 - May 2027") must stay on one line; the rail above
+     is sized to fit the longest of them. */
+  white-space: nowrap;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  line-height: 1.4;
+  text-transform: none;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  background-color: var(--global-theme-color);
+  color: #fff;
+}
+
+/* Flex so a wrapped location ("Remote — Abu Dhabi, UAE") keeps its second
+   line aligned with the first instead of sliding under the pin icon. */
+.cv p.location {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.25rem;
+  font-size: 0.7rem;
+  white-space: normal;
+  color: var(--cv-muted);
+  margin: 0.45rem 0 0 0;
+  line-height: 1.35;
+}
+
+.cv i.iconlocation {
+  flex: 0 0 auto;
+  margin-top: 0.15em;
+  margin-right: 0;
+}
+
+/* The date rail is a <table> in the gem markup; strip its table chrome. */
+.cv .date-column .table-cv,
+.cv .list-group-item .row > .col-md-2 .table-cv {
+  width: 100%;
+}
+
+.cv .date-column .table-cv td,
+.cv .list-group-item .row > .col-md-2 .table-cv td {
+  padding: 0;
+  border: 0;
+}
+
+/* --- Entry typography ------------------------------------------------ */
+.cv h6.title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0 0 0.15rem 0;
+  color: var(--global-text-color);
+}
+
+/* Some entries carry a `url` and some do not, so titles were rendering half
+   in link-pink and half in body-black. Keep every title the same weight and
+   colour, and let hover carry the affordance instead. */
+.cv h6.title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.cv h6.title a:hover {
+  color: var(--global-theme-color);
+  text-decoration: underline;
+}
+
+/* Organisation / institution line */
+.cv .list-group-item h6:not(.title) {
+  font-size: 0.9rem !important;
+  font-weight: 400;
+  line-height: 1.45;
+  margin: 0 0 0.1rem 0;
+  color: var(--cv-muted);
+}
+
+/* Italic summary line */
+.cv .list-group-item h6[style*="italic"] {
+  color: var(--cv-muted);
+  margin-bottom: 0.25rem;
+}
+
+.cv .list-group-item > .row > [class*="col-"] > p {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  margin: 0.35rem 0 0 0;
+}
+
+/* --- Highlight bullets inside an entry -------------------------------- */
+/* NOTE: ul.items padding-left is set above, alongside the ml-md-4 note. */
+.cv ul.items {
+  list-style: none;
+  margin: 0.5rem 0 0 0;
+}
+
+.cv ul.items > li {
+  position: relative;
+  padding-left: 1.05rem;
+  margin-bottom: 0.35rem;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.cv ul.items > li:last-child {
+  margin-bottom: 0;
+}
+
+.cv ul.items > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--global-theme-color);
+  opacity: 0.55;
+}
+
+/* --- Contact information table ---------------------------------------- */
+.cv .card > .table-cv {
+  width: 100%;
+  margin: 0;
+}
+
+.cv .card > .table-cv td {
+  padding: 0.3rem 0 !important;
+  vertical-align: top;
+  border: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.cv .card > .table-cv td:first-child {
+  width: 11rem;
+  color: var(--cv-muted);
+  font-weight: 400;
+}
+
+.cv .card > .table-cv td:first-child b {
+  font-weight: 500;
+}
+
+/* --- Professional summary --------------------------------------------- */
+.cv .card > p {
+  font-size: 0.94rem;
+  line-height: 1.7;
+  margin: 0;
+}
+
+/* --- Skills / interests ------------------------------------------------ */
+.cv .skill-item,
+.cv .interest-item {
+  padding: 0.45rem 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.cv .skill-item + .skill-item,
+.cv .interest-item + .interest-item {
+  border-top: 1px solid var(--global-divider-color);
+}
+
+.cv .skill-item strong,
+.cv .interest-item strong {
+  color: var(--global-text-color);
+  font-weight: 600;
+  margin-right: 0.15rem;
+}
+
+.cv .skill-item i,
+.cv .interest-item i {
+  color: var(--global-theme-color);
+  width: 1.25rem;
+  margin-right: 0.2rem;
+}
+
+/* --- Stack the date rail on narrow screens ---------------------------- */
+@media (max-width: 640px) {
+  .cv .card {
+    padding: 1.15rem;
+  }
+
+  .cv .list-group-item .row {
+    display: block;
+  }
+
+  .cv .date-column,
+  .cv .date-column + [class*="col-"],
+  .cv .list-group-item .row > .col-md-2:not(.date-column),
+  .cv .list-group-item .row > .col-md-2:not(.date-column) + [class*="col-"] {
+    flex: none;
+    max-width: none;
+    width: auto;
+  }
+
+  .cv .date-column .table-cv,
+  .cv .list-group-item .row > .col-md-2 .table-cv {
+    width: auto;
+  }
+
+  /* Stacked under the badge rather than beside it, so it aligns to the same
+     left edge instead of carrying an inline offset. */
+  .cv p.location {
+    display: flex;
+    margin: 0.4rem 0 0 0;
+  }
+
+  .cv .date-column + [class*="col-"],
+  .cv .list-group-item .row > .col-md-2:not(.date-column) + [class*="col-"] {
+    margin-top: 0.55rem;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   About page section headings
+
+   The "news", "latest posts" and "selected publications" headings on the
+   About page are hard-coded lowercase inside al_folio_core's about.liquid
+   layout, so they can't be changed from front matter the way the nav labels
+   were. Overriding that layout would mean creating _layouts/, which
+   `npm run lint:style-contract` fails CI on — so capitalise them in CSS
+   instead, to match the navbar.
+
+   Scoped by the link target rather than by position: the about layout is the
+   only place these three hrefs appear as a bare <h2> child of <article>.
+   Blog posts nest their own headings inside <div id="markdown-content">, so
+   post content is never matched. If a future gem version changes these links,
+   this quietly stops applying rather than mis-styling something else.
+   --------------------------------------------------------------------- */
+.post > article > h2 > a[href$="/news/"],
+.post > article > h2 > a[href$="/blog/"],
+.post > article > h2 > a[href$="/publications/"] {
+  text-transform: capitalize;
+}

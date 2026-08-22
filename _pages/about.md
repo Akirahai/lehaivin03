@@ -1,17 +1,16 @@
 ---
 layout: about
-title: about
+title: About
 permalink: /
-subtitle: <a href='#'>Affiliations</a>. Address. Contacts. Motto. Etc.
+subtitle: Undergraduate Student at <a href='https://www.sutd.edu.sg/'>Singapore University of Technology and Design</a>
 
 profile:
   align: right
   image: prof_pic.jpg
-  image_circular: false # crops the image to make it circular
+  image_circular: true # crops the image to make it circular
   more_info: >
-    <p>555 your office number</p>
-    <p>123 your address street</p>
-    <p>Your City, State 12345</p>
+    <p>Singapore</p>
+    <p><a href="mailto:lehaivin03@gmail.com">lehaivin03@gmail.com</a></p>
 
 selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true # includes social icons at the bottom of the page
@@ -27,8 +26,6 @@ latest_posts:
   limit: 3 # leave blank to include all the blog posts
 ---
 
-Write your biography here. Tell the world about yourself. Link to your favorite [subreddit](https://www.reddit.com). You can put a picture in, too. The code is already in, just name your picture `prof_pic.jpg` and put it in the `img/` folder.
+👋 Hi, I'm **Le Viet Hai (Alex)** — a final-year Computer Science and Design student (AI minor) at the **Singapore University of Technology and Design (SUTD)**. My current research area, LLM interpretability and analysis, is driven by one core motivation: to truly understand how AI behaves, and how we can steer it to stay within the bounds its provider sets while remaining genuinely useful to users.
 
-Put your address / P.O. box / other info right below your picture. You can also disable any of these elements by editing `profile` property of the YAML header of your `_pages/about.md`. Edit `_bibliography/papers.bib` and Jekyll will render your [publications page](/al-folio/publications/) automatically.
-
-Link to your social media connections, too. This theme is set up to use [Font Awesome icons](https://fontawesome.com/) and [Academicons](https://jpswalsh.github.io/academicons/), like the ones below. Add your Facebook, Twitter, LinkedIn, Google Scholar, or just disable all of them.
+🎯 I'm currently doing this research under the mentorship of [Phi Long Hoang](https://longhp1618.github.io), supervised by [Professor Wenxuan Zhang](https://isakzhang.github.io), working on AI alignment, mechanistic interpretability, and efficient models. I'm actively seeking **PhD opportunities** and research collaborations in AI alignment, agentic workflows, and model efficiency, with the goal of pushing what AI can _safely_ do in the real world.
