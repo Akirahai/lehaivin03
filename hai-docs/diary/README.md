@@ -4,6 +4,7 @@ Running record of what changed in this repo and why. Newest first.
 
 | Date | Entry | Summary |
 | ---- | ----- | ------- |
+| 2026-08-22 | [Fix: GitHub Actions deploy failing on Python cache](2026-08-22-fix-deploy-python-cache.md) | First push failed at `Setup Python` because the cleanup deleted `requirements.txt`. Removed the now-pointless Python/`nbconvert` step and `jekyll-jupyter-notebook` plugin instead of restoring the file. |
 | 2026-08-22 | [Repo cleanup before first push](2026-08-22-repo-cleanup.md) | Deleted 196 of 227 tracked files — demo assets, upstream docs/tests, 22 of 23 CI workflows — and fixed the config references that deletion broke. |
 | 2026-08-22 | [Real abstracts and verified DOIs on Publications](2026-08-22-publications-abstracts-and-dois.md) | Added all four abstracts, trimmed each entry to Abs/DOI/Bib, and resolved the three real DOIs via Crossref (two supplied links were PDF URLs, not DOIs). |
 | 2026-08-22 | ["I can't load the page": unpublished container ports](2026-08-22-unpublished-ports-incident.md) | Server was healthy but its ports were never published to the host. Recreated it via compose and documented the failure mode in `Quick_Start.md`. |
