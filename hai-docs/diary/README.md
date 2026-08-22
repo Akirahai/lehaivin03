@@ -4,6 +4,7 @@ Running record of what changed in this repo and why. Newest first.
 
 | Date | Entry | Summary |
 | ---- | ----- | ------- |
+| 2026-08-22 | [Live site: headings still lowercase + wrong photo](2026-08-22-live-site-capitalization-and-photo.md) | PurgeCSS (only runs in the deploy pipeline, not locally) was silently dropping the capitalization CSS rule because it can't verify attribute selectors. Fixed via a `greedy` safelist regex, verified by reproducing the CI pipeline locally. Photo issue needs the correct file from the user. |
 | 2026-08-22 | [Fix: GitHub Actions deploy failing on Python cache](2026-08-22-fix-deploy-python-cache.md) | First push failed at `Setup Python` because the cleanup deleted `requirements.txt`. Removed the now-pointless Python/`nbconvert` step and `jekyll-jupyter-notebook` plugin instead of restoring the file. |
 | 2026-08-22 | [Repo cleanup before first push](2026-08-22-repo-cleanup.md) | Deleted 196 of 227 tracked files — demo assets, upstream docs/tests, 22 of 23 CI workflows — and fixed the config references that deletion broke. |
 | 2026-08-22 | [Real abstracts and verified DOIs on Publications](2026-08-22-publications-abstracts-and-dois.md) | Added all four abstracts, trimmed each entry to Abs/DOI/Bib, and resolved the three real DOIs via Crossref (two supplied links were PDF URLs, not DOIs). |
