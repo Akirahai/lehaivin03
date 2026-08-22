@@ -6,7 +6,7 @@ subtitle: Undergraduate Student at <a href='https://www.sutd.edu.sg/'>Singapore 
 
 profile:
   align: right
-  image: prof_pic.jpg
+  image: my_pic.jpg
   image_circular: true # crops the image to make it circular
   more_info: >
     <p>Singapore</p>
