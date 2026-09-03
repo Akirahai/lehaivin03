@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://akirahai.github.io/akirahai.github.io/sitemap.xml
+Sitemap: https://akirahai.github.io/lehaivin03/sitemap.xml
